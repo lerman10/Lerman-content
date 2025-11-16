@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Omni-Content AI — Автоматизация контента для бизнеса</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Omni-Content AI — сервис, который автоматически создаёт и публикует вертикальные видео для локального бизнеса." />
+  <style>
+    :root {
+      --bg-main: #05020b;
+      --bg-card: #12091f;
+      --accent: #a855ff;
+      --accent-strong: #c084fc;
+      --accent-soft: #7c3aed;
+      --text-main: #f9f5ff;
+      --text-muted: #c4b5fd;
+      --danger: #fb7185;
+      --success: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(148, 27, 255, 0.32), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.22), transparent 55%),
+        linear-gradient(135deg, #020015, #05020b 60%, #020014);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(5,2,11,0.96), rgba(5,2,11,0.86), transparent);
+      border-bottom: 1px solid rgba(148, 27, 255, 0.25);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 0%, #f97316, transparent 55%),
+        radial-gradient(circle at 70% 100%, #22d3ee, transparent 55%),
+        linear-gradient(145deg, #4c1d95, #7e22ce);
+      box-shadow:
+        0 0 18px rgba(168, 85, 247, 0.85),
+        0 0 34px rgba(56, 189, 248, 0.5);
+    }
+
+    .logo-text-main {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f97316, #a855ff);
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      background: none;
+      color: inherit;
+    }
+
+    .btn-primary {
+      background:
+        radial-gradient(circle at 0% 0%, rgba(251, 146, 60, 0.45), transparent 55%),
+        linear-gradient(135deg, #a855ff, #f97316);
+      box-shadow:
+        0 0 18px rgba(168, 85, 247, 0.8),
+        0 0 40px rgba(249, 115, 22, 0.6);
+      color: #0b0414;
+      font-weight: 600;
+      border: none;
+    }
+
+    .btn-secondary {
+      border-color: rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+      background: radial-gradient(circle at 0 0, rgba(148, 27, 255, 0.22), transparent 55%);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-0.5px);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(216, 180, 254, 0.7);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 46px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 27, 255, 0.55);
+      background: radial-gradient(circle at 0 0, rgba(168, 85, 247, 0.45), transparent 55%);
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: conic-gradient(from 0deg, #22c55e, #facc15, #22c55e);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(120deg, #f97316, #facc15, #a855ff, #22d3ee);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 18px;
+    }
+
+    .hero-bullets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .hero-bullet span {
+      margin-top: 3px;
+      font-size: 14px;
+      color: var(--accent-strong);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-note strong {
+      color: var(--accent-strong);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 18px 18px 16px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(249, 115, 22, 0.16), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.16), transparent 55%),
+        linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(148, 27, 255, 0.5);
+      box-shadow:
+        0 0 38px rgba(76, 29, 149, 0.9),
+        0 0 72px rgba(6, 182, 212, 0.7);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-card-pill {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.7);
+      color: #bfdbfe;
+      background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.6), transparent 55%);
+    }
+
+    .hero-card-main {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .hero-card-main span {
+      color: #bbf7d0;
+    }
+
+    .hero-card-line {
+      width: 100%;
+      height: 1px;
+      border-radius: 999px;
+      margin: 10px 0 12px;
+      background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.7), transparent);
+    }
+
+    .hero-card-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .hero-card-row strong {
+      font-size: 13px;
+      color: var(--accent-strong);
+    }
+
+    .hero-float {
+      position: absolute;
+      right: 0;
+      bottom: -26px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 0 0, rgba(249, 115, 22, 0.32), transparent 60%);
+      border: 1px solid rgba(248, 250, 252, 0.12);
+      font-size: 11px;
+      color: var(--text-muted);
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.8);
+    }
+
+    .hero-float strong {
+      color: #fed7aa;
+    }
+
+    /* Sections */
+
+    section {
+      padding: 36px 0;
+    }
+
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      max-width: 600px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 26px;
+    }
+
+    .card {
+      border-radius: 18px;
+      background: radial-gradient(circle at 0 0, rgba(148, 27, 255, 0.18), transparent 60%), rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 27, 255, 0.42);
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.85);
+    }
+
+    .card-header {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .list {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 16px;
+    }
+
+    .list li {
+      margin-bottom: 4px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    /* Tariffs */
+
+    .tariffs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .tariff-card {
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background: radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.28), transparent 60%), rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(129, 140, 248, 0.7);
+      box-shadow: 0 18px 40px rgba(30, 64, 175, 0.85);
+    }
+
+    .tariff-name {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c7d2fe;
+      margin-bottom: 6px;
+    }
+
+    .tariff-price {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .tariff-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .tariff-features {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-left: 16px;
+      margin-bottom: 10px;
+    }
+
+    .tariff-features li {
+      margin-bottom: 3px;
+    }
+
+    .tariff-cta {
+      font-size: 12px;
+      color: #bbf7d0;
+    }
+
+    .tariff-card--pro {
+      background: radial-gradient(circle at 10% 0, rgba(251, 146, 60, 0.48), transparent 60%), radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.4), transparent 55%), linear-gradient(145deg, #1e1b4b, #020617);
+      border-color: rgba(248, 250, 252, 0.65);
+      box-shadow:
+        0 0 40px rgba(249, 115, 22, 0.95),
+        0 0 58px rgba(56, 189, 248, 0.9);
+    }
+
+    .tariff-badge {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #fed7aa;
+      margin-bottom: 4px;
+    }
+
+    /* Financial block */
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: radial-gradient(circle at 0 0, rgba(34, 197, 94, 0.18), transparent 60%), rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #bbf7d0;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #bbf7d0;
+    }
+
+    .kpi-desc {
+      font-size: 11px;
+    }
+
+    .chart-placeholder {
+      border-radius: 18px;
+      padding: 14px;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      background: radial-gradient(circle at 0 0, rgba(79, 70, 229, 0.3), transparent 60%);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Investment block */
+
+    .investment-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px;
+    }
+
+    .invest-highlight {
+      font-size: 13px;
+      color: #facc15;
+      margin-bottom: 8px;
+    }
+
+    .invest-list {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 16px;
+      margin-bottom: 10px;
+    }
+
+    .invest-list li {
+      margin-bottom: 4px;
+    }
+
+    .badge-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.8);
+      color: #fef9c3;
+      background: radial-gradient(circle at 0 0, rgba(250, 204, 21, 0.35), transparent 60%);
+      margin-bottom: 6px;
+    }
+
+    /* Form */
+
+    .form-card {
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background: radial-gradient(circle at 0 0, rgba(148, 27, 255, 0.2), transparent 60%), rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 27, 255, 0.6);
+      box-shadow: 0 18px 38px rgba(76, 29, 149, 0.9);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    input, textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.85);
+      padding: 8px 9px;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: rgba(168, 85, 247, 0.85);
+      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.6);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .form-footnote {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      padding: 18px 0 24px;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(30, 64, 175, 0.6);
+      margin-top: 10px;
+    }
+
+    footer .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 840px) {
+      .hero-grid,
+      .grid-2,
+      .investment-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding-top: 30px;
+      }
+      .hero-card {
+        margin-top: 6px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .hero-float {
+        position: static;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-mark"></div>
+        <div>
+          <div class="logo-text-main">Omni-Content AI</div>
+          <div class="logo-text-sub">Neon creator for business</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#problem">Проблема</a>
+        <a href="#solution">Решение</a>
+        <a href="#tariffs">Тарифы</a>
+        <a href="#finance">Фин.модель</a>
+        <a href="#invest">Инвестиции</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          Для бизнеса
+        </button>
+        <button class="btn btn-primary" onclick="document.getElementById('invest').scrollIntoView({behavior:'smooth'})">
+          Для инвестора
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span>Автоматизация вертикального контента для локального бизнеса</span>
+          </div>
+          <h1 class="hero-title">
+            Фиолетово-неоновый <span class="hero-gradient">AI-завод Reels</span> для салонов, сервисов и магазинов
+          </h1>
+          <p class="hero-subtitle">
+            Omni-Content AI берёт сырые видео с телефона и превращает их в ежедневные Reels / Shorts / VK-клипы
+            в фирменном неоновом стиле. Без SMM-щика, без монтажёра, без боли.
+          </p>
+          <div class="hero-bullets">
+            <div class="hero-bullet">
+              <span>●</span>
+              <div>Полная автоматизация: монтаж, музыка, титры, обложки, автопостинг.</div>
+            </div>
+            <div class="hero-bullet">
+              <span>●</span>
+              <div>Стоимость ниже SMM-агентства в 5–8 раз при кратно большем объёме контента.</div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+              Получить демо 7 дней бесплатно
+            </button>
+            <button class="btn btn-secondary" onclick="document.getElementById('tariffs').scrollIntoView({behavior:'smooth'})">
+              Посмотреть тарифы
+            </button>
+          </div>
+          <p class="hero-note">
+            <strong>Для инвестора:</strong> выход на 1–3 млн ₽/мес при 100–300 клиентах, маржинальность 80–90%.
+          </p>
+        </div>
+        <div class="hero-right">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div class="hero-card-title">Дашборд клиента · салон красоты</div>
+              <div class="hero-card-pill">AI-режим · Авто</div>
+            </div>
+            <div class="hero-card-main">
+              Сегодня создано <span>4 ролика</span> · запланировано публикаций: <span>3</span>
+            </div>
+            <div class="hero-card-line"></div>
+            <div class="hero-card-row">
+              <div>
+                <div>Рост охвата за 30 дней</div>
+                <strong>+243%</strong>
+              </div>
+              <div>
+                <div>Входящих заявок / мес</div>
+                <strong>+38</strong>
+              </div>
+            </div>
+            <div class="hero-card-row" style="margin-top:10px;">
+              <div>
+                <div>Загружено исходников</div>
+                <strong>12 видео</strong>
+              </div>
+              <div>
+                <div>Сгенерировано роликов</div>
+                <strong>64 штуки</strong>
+              </div>
+            </div>
+          </div>
+          <div class="hero-float">
+            <div>Доход при 100 клиентах: <strong>1 000 000 ₽/мес</strong></div>
+            <div>Точка окупаемости — ~9 клиентов</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM / SOLUTION -->
+    <section id="problem">
+      <div class="container grid-2">
+        <div>
+          <h2 class="section-title">Проблема: бизнес не успевает за контентом</h2>
+          <p class="section-subtitle">
+            В 2025 году клиенты приходят из вертикальных видео. Но локальный бизнес не ведёт соцсети системно:
+          </p>
+          <div class="card">
+            <div class="card-header">Типичные проблемы предпринимателя</div>
+            <p class="card-text">
+              Владелец салона, сервиса или магазина занимается всем: персонал, закупки, клиенты.
+              На видео и соцсети просто не остаётся времени и нервов.
+            </p>
+            <ul class="list">
+              <li>Нет человека, который бы занимался контентом каждый день</li>
+              <li>Услуги SMM и монтажёров стоят 20–80 тыс ₽ в месяц</li>
+              <li>Ролики выходят раз в неделю — и без системы</li>
+              <li>Нет понимания, что и как снимать под Reels / Shorts</li>
+            </ul>
+          </div>
+        </div>
+        <div id="solution">
+          <h2 class="section-title">Решение: AI-конвейер контента в неоновом стиле</h2>
+          <p class="section-subtitle">
+            Omni-Content превращает сырые видео с телефона в готовые ролики и сам выкладывает их по расписанию.
+          </p>
+          <div class="card">
+            <div class="card-header">Что делает платформа</div>
+            <p class="card-text">Клиент лишь загружает короткие видео в Telegram-бота. Всё остальное — автоматика:</p>
+            <ul class="list">
+              <li>AI-монтаж под вертикальный формат</li>
+              <li>Добавление титров, субтитров и неоновых акцентов</li>
+              <li>Подбор трендовой музыки</li>
+              <li>Создание обложек в фирменном фиолетово-неоновом стиле</li>
+              <li>Автопостинг в VK / Instagram* / YouTube Shorts</li>
+            </ul>
+            <div class="pill-row">
+              <div class="pill">Без найма SMM</div>
+              <div class="pill">Без ручного монтажа</div>
+              <div class="pill">Работает 24/7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARIFFS -->
+    <section id="tariffs">
+      <div class="container">
+        <h2 class="section-title">Тарифы для бизнеса</h2>
+        <p class="section-subtitle">
+          Простая подписка. Чем больше роликов — тем стабильнее поток заявок. Всё в одном: монтаж, оформление, публикация.
+        </p>
+        <div class="tariffs">
+          <div class="tariff-card">
+            <div class="tariff-name">Старт</div>
+            <div class="tariff-price">5 000 ₽ / месяц</div>
+            <div class="tariff-note">Для небольших студий, мастеров и локальных услуг</div>
+            <ul class="tariff-features">
+              <li>До 15 роликов в месяц</li>
+              <li>AI-монтаж и субтитры</li>
+              <li>Неоновое оформление обложек</li>
+              <li>Рекомендации по тематике роликов</li>
+            </ul>
+            <div class="tariff-cta">Подходит, чтобы протестировать формат и увидеть первые заявки.</div>
+          </div>
+
+          <div class="tariff-card tariff-card--pro">
+            <div class="tariff-badge">Рекомендуемый</div>
+            <div class="tariff-name">Бизнес</div>
+            <div class="tariff-price">10 000 ₽ / месяц</div>
+            <div class="tariff-note">Оптимальный пакет для салонов, сервисов, клиник и магазинов</div>
+            <ul class="tariff-features">
+              <li>До 30 роликов в месяц (почти каждый день)</li>
+              <li>Полный AI-монтаж и оформление</li>
+              <li>Автопостинг в соцсети</li>
+              <li>Рекомендации по сценариям роликов</li>
+              <li>Базовая аналитика по охватам</li>
+            </ul>
+            <div class="tariff-cta">
+              Часто одного такого пакета достаточно, чтобы окупить подписку 1–2 клиентами.
+            </div>
+          </div>
+
+          <div class="tariff-card">
+            <div class="tariff-name">Премиум</div>
+            <div class="tariff-price">15 000 ₽ / месяц</div>
+            <div class="tariff-note">Максимальный охват и доминирование в ленте</div>
+            <ul class="tariff-features">
+              <li>До 60 роликов в месяц (2 в день)</li>
+              <li>Автопостинг + A/B-тест обложек</li>
+              <li>Приоритетная очередь обработки</li>
+              <li>Индивидуальные неон-пресеты под бренд</li>
+            </ul>
+            <div class="tariff-cta">Создан для тех, кто хочет «забить» ленту города своим брендом.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCIAL MODEL -->
+    <section id="finance">
+      <div class="container">
+        <h2 class="section-title">Финансовая модель проекта</h2>
+        <p class="section-subtitle">
+          Проект строится на подписке, а себестоимость ролика для платформы — минимальна. Основная ценность — масштаб.
+        </p>
+        <div class="grid-2">
+          <div>
+            <div class="card">
+              <div class="card-header">Ключевые цифры при среднем чеке 10 000 ₽</div>
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-label">Доход / месяц</div>
+                  <div class="kpi-value">1 000 000 ₽</div>
+                  <div class="kpi-desc">при 100 активных клиентах</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Маржинальность</div>
+                  <div class="kpi-value">80–90%</div>
+                  <div class="kpi-desc">за счёт AI-автоматизации</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-label">Точка окупаемости</div>
+                  <div class="kpi-value">~9 клиентов</div>
+                  <div class="kpi-desc">подписок достаточно для покрытия всех расходов</div>
+                </div>
+              </div>
+              <p class="card-text">
+                Основные затраты: реклама, серверы и базовая операционка. Команда остаётся компактной
+                даже при росте клиентской базы.
+              </p>
+              <ul class="list">
+                <li>ИИ-инфраструктура: ~25 000 ₽ / мес</li>
+                <li>Реклама и лидогенерация: 50 000 ₽ / мес (на старте)</li>
+                <li>Прочие расходы: 20 000 ₽ / мес</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="chart-placeholder">
+              <strong>Диаграмма роста прибыли</strong><br /><br />
+              • 50 клиентов — 500 000 ₽ / мес<br />
+              • 100 клиентов — 1 000 000 ₽ / мес<br />
+              • 200 клиентов — 2 000 000 ₽ / мес<br />
+              • 300 клиентов — 3 000 000 ₽ / мес<br /><br />
+              В реальной версии сюда можно встроить живой график (например, через Chart.js) и показывать
+              прогресс по реальным данным.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVESTMENT OFFER -->
+    <section id="invest">
+      <div class="container">
+        <h2 class="section-title">Инвестиционное предложение</h2>
+        <p class="section-subtitle">
+          Цель — ускорить масштабирование до 300+ клиентов и выйти на стабильный денежный поток 3+ млн ₽ / месяц.
+        </p>
+        <div class="investment-grid">
+          <div class="card">
+            <div class="badge-soft">
+              <span>●</span>
+              <span>Запрашиваемые инвестиции</span>
+            </div>
+            <div class="invest-highlight">1 500 000 ₽ за 20% доли в проекте</div>
+            <p class="card-text">Структура использования средств:</p>
+            <ul class="invest-list">
+              <li>700 000 ₽ — маркетинг и привлечение первых 300 клиентов</li>
+              <li>300 000 ₽ — доработка AI-модулей (темплейты, автосценарии, аналитика)</li>
+              <li>200 000 ₽ — серверные мощности и стабильность платформы</li>
+              <li>300 000 ₽ — операционные расходы и масштабирование команды продаж</li>
+            </ul>
+            <p class="card-text">
+              При достижении 300 клиентов проект генерирует около <strong>3 000 000 ₽ / мес</strong> выручки
+              с высокой маржинальностью.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-header">Ожидаемая доходность инвестора</div>
+            <ul class="invest-list">
+              <li>Доля инвестора: <strong>20%</strong></li>
+              <li>Потенциальный доход инвестора: до <strong>600 000 ₽ / мес</strong> при 3 млн ₽ выручки</li>
+              <li>Ориентировочная окупаемость инвестиций: <strong>3–6 месяцев</strong></li>
+              <li>Дополнительный upside: масштабирование на СНГ и рынок ОАЭ</li>
+            </ul>
+            <p class="card-text">
+              За счёт подписочной модели и низкой себестоимости однажды привлечённый клиент
+              приносит стабильный денежный поток, а не разовую выгоду.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Оставить заявку</h2>
+        <p class="section-subtitle">
+          Для бизнеса — чтобы подключить Omni-Content. Для инвестора — чтобы получить полный пакет документов и P&L-модель.
+        </p>
+        <div class="form-card">
+          <form onsubmit="event.preventDefault(); alert('Форма отправлена (на реальном сайте здесь будет интеграция с почтой или CRM).');">
+            <div class="form-row">
+              <div>
+                <label for="name">Имя</label>
+                <input id="name" type="text" placeholder="Как к вам обращаться" required />
+              </div>
+              <div>
+                <label for="role">Вы</label>
+                <input id="role" type="text" placeholder="Владелец бизнеса / инвестор" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="phone">Телефон / WhatsApp</label>
+                <input id="phone" type="tel" placeholder="+7 ..." required />
+              </div>
+              <div>
+                <label for="city">Город</label>
+                <input id="city" type="text" placeholder="Москва, СПб, др." />
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label for="message">Кратко задача</label>
+              <textarea id="message" placeholder="Например: салон красоты, нужен контент каждый день / инвестирую от X млн ₽"></textarea>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;">
+              <button class="btn btn-primary" type="submit">Отправить заявку</button>
+              <div class="form-footnote">
+                Нажимая на кнопку, вы соглашаетесь с обработкой данных. Подключение обсуждается индивидуально.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container row">
+      <div>© Omni-Content AI, 2025. Фиолетово-неоновый конвейер контента.</div>
+      <div>Концепция и структура подготовлены под презентацию инвестору.</div>
+    </div>
+  </footer>
+</body>
+</html>
